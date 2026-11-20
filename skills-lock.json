@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "skills": {
+    "continuous-loops": {
+      "source": "dylantarre/animation-principles",
+      "commit": "83597134ba8ff59838270f94d7ac7282ffa3b54d",
+      "sourceType": "github",
+      "skillPath": "skills/05-by-animation-type/continuous-loops/SKILL.md",
+      "computedHash": "0cc2f798208ba7b23bef33e18d8f12ffd7f052b35b46cbf1236dd5d43b356f80"
+    },
+    "disney-animation-rule-skill": {
+      "source": "vibe-motion/skills",
+      "commit": "f558ec411484b7b20893dff0a1d4408dd386044c",
+      "sourceType": "github",
+      "skillPath": "disney-animation-rule-skill/SKILL.md",
+      "computedHash": "969b4f4c297e9f35e491f92c1fb7a09af5938e3712232d0b6a9da085e6f6f701"
+    },
+    "game-feel": {
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "commit": "c6ca6c41c839b68319ffc08430b99ab768debc32",
+      "sourceType": "github",
+      "skillPath": "skills/disciplines/game-feel/SKILL.md",
+      "computedHash": "f0a2becd199feabc7e8720f8f5626c84571ef763a0a5edefcdae8a039ce64338"
+    }
+  }
+}

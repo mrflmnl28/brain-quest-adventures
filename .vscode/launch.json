@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run My2dGame",
+      "request": "launch",
+      "mainClass": "my2dgame.My2dGame",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Dderby.stream.error.file=derby-data/derby-client.log",
+      "preLaunchTask": "Start Derby"
+    }
+  ]
+}

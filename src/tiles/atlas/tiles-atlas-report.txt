@@ -1,0 +1,9 @@
+setup calls: 11052
+registered ids: 11052
+unique pixel images: 2861
+non-opaque images: 23
+duplicate files collapsed: 8187
+pages: 2 x 2048x2048
+capacity per page: 1600
+duplicate ids: 0
+missing images: 0

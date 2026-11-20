@@ -1,0 +1,441 @@
+# my2d sprite atlas v1
+pages	1
+page	0	sprites-0.png	2048	2048
+sprites	437
+playerpic/a	0	1018	2	48	48
+playerpic/BACK/BLACKHAIR BACK1	0	1068	2	48	48
+playerpic/BACK/BLACKHAIR BACK2	0	1118	2	48	48
+playerpic/BACK/BLACKHAIR BACK3	0	1068	2	48	48
+playerpic/BACK/BLACKHAIR BACK4	0	1168	2	48	48
+playerpic/BACK/FIGHTER BACK1	0	1218	2	48	48
+playerpic/BACK/FIGHTER BACK2	0	1268	2	48	48
+playerpic/BACK/FIGHTER BACK3	0	1218	2	48	48
+playerpic/BACK/FIGHTER BACK4	0	1318	2	48	48
+playerpic/BACK/GIRL BACK1	0	1368	2	48	48
+playerpic/BACK/GIRL BACK2	0	1418	2	48	48
+playerpic/BACK/GIRL BACK3	0	1368	2	48	48
+playerpic/BACK/GIRL BACK4	0	1468	2	48	48
+playerpic/BACK/REDHEAD BACK1	0	1518	2	48	48
+playerpic/BACK/REDHEAD BACK2	0	1568	2	48	48
+playerpic/BACK/REDHEAD BACK3	0	1518	2	48	48
+playerpic/BACK/REDHEAD BACK4	0	1618	2	48	48
+playerpic/BACK/RICHKID BACK1	0	1668	2	48	48
+playerpic/BACK/RICHKID BACK2	0	1718	2	48	48
+playerpic/BACK/RICHKID BACK3	0	1668	2	48	48
+playerpic/BACK/RICHKID BACK4	0	1768	2	48	48
+playerpic/BACK/SCHOOLGIRL BACK1	0	1818	2	48	48
+playerpic/BACK/SCHOOLGIRL BACK2	0	1868	2	48	48
+playerpic/BACK/SCHOOLGIRL BACK3	0	1818	2	48	48
+playerpic/BACK/SCHOOLGIRL BACK4	0	1918	2	48	48
+playerpic/blackhair	0	588	450	48	25
+playerpic/c	0	1968	2	48	48
+playerpic/d	0	2	100	48	48
+playerpic/downKey	0	52	100	48	48
+playerpic/enter	0	872	2	144	60
+playerpic/esc	0	102	100	48	48
+playerpic/fighter	0	764	450	48	20
+playerpic/FRONT/BLACKHAIR FRONT1	0	152	100	48	48
+playerpic/FRONT/BLACKHAIR FRONT2	0	202	100	48	48
+playerpic/FRONT/BLACKHAIR FRONT3	0	152	100	48	48
+playerpic/FRONT/BLACKHAIR FRONT4	0	252	100	48	48
+playerpic/FRONT/FIGHTER FRONT1	0	302	100	48	48
+playerpic/FRONT/FIGHTER FRONT2	0	352	100	48	48
+playerpic/FRONT/FIGHTER FRONT3	0	302	100	48	48
+playerpic/FRONT/FIGHTER FRONT4	0	402	100	48	48
+playerpic/FRONT/GIRL FRONT1	0	452	100	48	48
+playerpic/FRONT/GIRL FRONT2	0	502	100	48	48
+playerpic/FRONT/GIRL FRONT3	0	452	100	48	48
+playerpic/FRONT/GIRL FRONT4	0	552	100	48	48
+playerpic/FRONT/REDHEAD FRONT1	0	602	100	48	48
+playerpic/FRONT/REDHEAD FRONT2	0	652	100	48	48
+playerpic/FRONT/REDHEAD FRONT3	0	602	100	48	48
+playerpic/FRONT/REDHEAD FRONT4	0	702	100	48	48
+playerpic/FRONT/RICHKID FRONT1	0	752	100	48	48
+playerpic/FRONT/RICHKID FRONT2	0	802	100	48	48
+playerpic/FRONT/RICHKID FRONT3	0	752	100	48	48
+playerpic/FRONT/RICHKID FRONT4	0	852	100	48	48
+playerpic/FRONT/SCHOOLGIRL FRONT1	0	902	100	48	48
+playerpic/FRONT/SCHOOLGIRL FRONT2	0	952	100	48	48
+playerpic/FRONT/SCHOOLGIRL FRONT3	0	902	100	48	48
+playerpic/FRONT/SCHOOLGIRL FRONT4	0	1002	100	48	48
+playerpic/girl	0	814	450	48	20
+playerpic/LEFT/BLACKHAIR LEFT1	0	1052	100	48	48
+playerpic/LEFT/BLACKHAIR LEFT2	0	1102	100	48	48
+playerpic/LEFT/BLACKHAIR LEFT3	0	1052	100	48	48
+playerpic/LEFT/BLACKHAIR LEFT4	0	1152	100	48	48
+playerpic/LEFT/FIGHTER LEFT1	0	1202	100	48	48
+playerpic/LEFT/FIGHTER LEFT2	0	1252	100	48	48
+playerpic/LEFT/FIGHTER LEFT3	0	1202	100	48	48
+playerpic/LEFT/FIGHTER LEFT4	0	1302	100	48	48
+playerpic/LEFT/GIRL LEFT1	0	1352	100	48	48
+playerpic/LEFT/GIRL LEFT2	0	1402	100	48	48
+playerpic/LEFT/GIRL LEFT3	0	1352	100	48	48
+playerpic/LEFT/GIRL LEFT4	0	1452	100	48	48
+playerpic/LEFT/REDHEAD LEFT1	0	1502	100	48	48
+playerpic/LEFT/REDHEAD LEFT2	0	1552	100	48	48
+playerpic/LEFT/REDHEAD LEFT3	0	1502	100	48	48
+playerpic/LEFT/REDHEAD LEFT4	0	1602	100	48	48
+playerpic/LEFT/RICHKID LEFT1	0	1652	100	48	48
+playerpic/LEFT/RICHKID LEFT2	0	1702	100	48	48
+playerpic/LEFT/RICHKID LEFT3	0	1652	100	48	48
+playerpic/LEFT/RICHKID LEFT4	0	1752	100	48	48
+playerpic/LEFT/SCHOOLGIRL LEFT1	0	1802	100	48	48
+playerpic/LEFT/SCHOOLGIRL LEFT2	0	1852	100	48	48
+playerpic/LEFT/SCHOOLGIRL LEFT3	0	1802	100	48	48
+playerpic/LEFT/SCHOOLGIRL LEFT4	0	1902	100	48	48
+playerpic/leftKey	0	1952	100	48	48
+playerpic/q	0	2	150	48	48
+playerpic/redhead	0	638	450	48	25
+playerpic/richkid	0	688	450	48	25
+playerpic/RIGHT/BLACKHAIR RIGHT1	0	52	150	48	48
+playerpic/RIGHT/BLACKHAIR RIGHT2	0	102	150	48	48
+playerpic/RIGHT/BLACKHAIR RIGHT3	0	52	150	48	48
+playerpic/RIGHT/BLACKHAIR RIGHT4	0	152	150	48	48
+playerpic/RIGHT/FIGHTER RIGHT1	0	202	150	48	48
+playerpic/RIGHT/FIGHTER RIGHT2	0	252	150	48	48
+playerpic/RIGHT/FIGHTER RIGHT3	0	202	150	48	48
+playerpic/RIGHT/FIGHTER RIGHT4	0	302	150	48	48
+playerpic/RIGHT/GIRL RIGHT1	0	352	150	48	48
+playerpic/RIGHT/GIRL RIGHT2	0	402	150	48	48
+playerpic/RIGHT/GIRL RIGHT3	0	352	150	48	48
+playerpic/RIGHT/GIRL RIGHT4	0	452	150	48	48
+playerpic/RIGHT/REDHEAD RIGHT1	0	502	150	48	48
+playerpic/RIGHT/REDHEAD RIGHT2	0	552	150	48	48
+playerpic/RIGHT/REDHEAD RIGHT3	0	502	150	48	48
+playerpic/RIGHT/REDHEAD RIGHT4	0	602	150	48	48
+playerpic/RIGHT/RICHKID RIGHT1	0	652	150	48	48
+playerpic/RIGHT/RICHKID RIGHT2	0	702	150	48	48
+playerpic/RIGHT/RICHKID RIGHT3	0	652	150	48	48
+playerpic/RIGHT/RICHKID RIGHT4	0	752	150	48	48
+playerpic/RIGHT/SCHOOLGIRL RIGHT1	0	802	150	48	48
+playerpic/RIGHT/SCHOOLGIRL RIGHT2	0	852	150	48	48
+playerpic/RIGHT/SCHOOLGIRL RIGHT3	0	802	150	48	48
+playerpic/RIGHT/SCHOOLGIRL RIGHT4	0	902	150	48	48
+playerpic/rightKey	0	952	150	48	48
+playerpic/s	0	1002	150	48	48
+playerpic/schoolgirl	0	864	450	48	20
+playerpic/upkey	0	1052	150	48	48
+playerpic/w	0	1102	150	48	48
+monsterpics/dragon1	0	1152	150	48	48
+monsterpics/dragon2	0	1202	150	48	48
+monsterpics/dragon3	0	1252	150	48	48
+monsterpics/forestboss1	0	1302	150	48	48
+monsterpics/forestboss2	0	1352	150	48	48
+monsterpics/greenslime_down_1	0	914	450	16	16
+monsterpics/greenslime_down_2	0	932	450	16	16
+monsterpics/ogre1	0	1402	150	48	48
+monsterpics/ogre2	0	1452	150	48	48
+monsterpics/Orc BACK1	0	1502	150	48	48
+monsterpics/Orc BACK2	0	1552	150	48	48
+monsterpics/Orc BACK3	0	1602	150	48	48
+monsterpics/Orc BACK4	0	1652	150	48	48
+monsterpics/Orc FRONT1	0	1702	150	48	48
+monsterpics/Orc FRONT2	0	1752	150	48	48
+monsterpics/Orc FRONT3	0	1702	150	48	48
+monsterpics/Orc FRONT4	0	1802	150	48	48
+monsterpics/Orc LEFT1	0	1852	150	48	48
+monsterpics/Orc LEFT2	0	1902	150	48	48
+monsterpics/Orc LEFT3	0	1852	150	48	48
+monsterpics/Orc LEFT4	0	1952	150	48	48
+monsterpics/Orc RIGHT1	0	2	200	48	48
+monsterpics/Orc RIGHT2	0	52	200	48	48
+monsterpics/Orc RIGHT3	0	2	200	48	48
+monsterpics/Orc RIGHT4	0	102	200	48	48
+monsterpics/OrcShield BACK1	0	152	200	48	48
+monsterpics/OrcShield BACK2	0	202	200	48	48
+monsterpics/OrcShield BACK3	0	152	200	48	48
+monsterpics/OrcShield BACK4	0	252	200	48	48
+monsterpics/OrcShield FRONT1	0	302	200	48	48
+monsterpics/OrcShield FRONT2	0	352	200	48	48
+monsterpics/OrcShield FRONT3	0	302	200	48	48
+monsterpics/OrcShield FRONT4	0	402	200	48	48
+monsterpics/OrcShield LEFT1	0	452	200	48	48
+monsterpics/OrcShield LEFT2	0	502	200	48	48
+monsterpics/OrcShield LEFT3	0	452	200	48	48
+monsterpics/OrcShield LEFT4	0	552	200	48	48
+monsterpics/OrcShield RIGHT1	0	602	200	48	48
+monsterpics/OrcShield RIGHT2	0	652	200	48	48
+monsterpics/OrcShield RIGHT3	0	602	200	48	48
+monsterpics/OrcShield RIGHT4	0	702	200	48	48
+monsterpics/Reptile BACK1	0	752	200	48	48
+monsterpics/Reptile BACK2	0	802	200	48	48
+monsterpics/Reptile BACK3	0	752	200	48	48
+monsterpics/Reptile BACK4	0	852	200	48	48
+monsterpics/Reptile FRONT1	0	902	200	48	48
+monsterpics/Reptile FRONT2	0	952	200	48	48
+monsterpics/Reptile FRONT3	0	902	200	48	48
+monsterpics/Reptile FRONT4	0	1002	200	48	48
+monsterpics/Reptile LEFT1	0	1052	200	48	48
+monsterpics/Reptile LEFT2	0	1102	200	48	48
+monsterpics/Reptile LEFT3	0	1052	200	48	48
+monsterpics/Reptile LEFT4	0	1152	200	48	48
+monsterpics/Reptile RIGHT1	0	1202	200	48	48
+monsterpics/Reptile RIGHT2	0	1252	200	48	48
+monsterpics/Reptile RIGHT3	0	1202	200	48	48
+monsterpics/Reptile RIGHT4	0	1302	200	48	48
+monsterpics/ReptileWarrior BACK1	0	1352	200	48	48
+monsterpics/ReptileWarrior BACK2	0	1402	200	48	48
+monsterpics/ReptileWarrior BACK3	0	1352	200	48	48
+monsterpics/ReptileWarrior BACK4	0	1452	200	48	48
+monsterpics/ReptileWarrior FRONT1	0	1502	200	48	48
+monsterpics/ReptileWarrior FRONT2	0	1552	200	48	48
+monsterpics/ReptileWarrior FRONT3	0	1502	200	48	48
+monsterpics/ReptileWarrior FRONT4	0	1602	200	48	48
+monsterpics/ReptileWarrior LEFT1	0	1652	200	48	48
+monsterpics/ReptileWarrior LEFT2	0	1702	200	48	48
+monsterpics/ReptileWarrior LEFT3	0	1652	200	48	48
+monsterpics/ReptileWarrior LEFT4	0	1752	200	48	48
+monsterpics/ReptileWarrior RIGHT1	0	1802	200	48	48
+monsterpics/ReptileWarrior RIGHT2	0	1852	200	48	48
+monsterpics/ReptileWarrior RIGHT3	0	1802	200	48	48
+monsterpics/ReptileWarrior RIGHT4	0	1902	200	48	48
+monsterpics/Skeleton BACK1	0	1952	200	48	48
+monsterpics/Skeleton BACK2	0	2	250	48	48
+monsterpics/Skeleton BACK3	0	1952	200	48	48
+monsterpics/Skeleton BACK4	0	52	250	48	48
+monsterpics/Skeleton FRONT1	0	102	250	48	48
+monsterpics/Skeleton FRONT2	0	152	250	48	48
+monsterpics/Skeleton FRONT3	0	102	250	48	48
+monsterpics/Skeleton FRONT4	0	202	250	48	48
+monsterpics/Skeleton LEFT1	0	252	250	48	48
+monsterpics/Skeleton LEFT2	0	302	250	48	48
+monsterpics/Skeleton LEFT3	0	252	250	48	48
+monsterpics/Skeleton LEFT4	0	352	250	48	48
+monsterpics/Skeleton RIGHT1	0	402	250	48	48
+monsterpics/Skeleton RIGHT2	0	452	250	48	48
+monsterpics/Skeleton RIGHT3	0	402	250	48	48
+monsterpics/Skeleton RIGHT4	0	502	250	48	48
+monsterpics/skeletonlord_attack_down_1	0	736	2	32	64
+monsterpics/skeletonlord_attack_down_2	0	770	2	32	64
+monsterpics/skeletonlord_attack_left_1	0	52	450	64	32
+monsterpics/skeletonlord_attack_left_2	0	118	450	64	32
+monsterpics/skeletonlord_attack_right_1	0	184	450	64	32
+monsterpics/skeletonlord_attack_right_2	0	250	450	64	32
+monsterpics/skeletonlord_attack_up_1	0	804	2	32	64
+monsterpics/skeletonlord_attack_up_2	0	838	2	32	64
+monsterpics/skeletonlord_down_1	0	552	250	48	48
+monsterpics/skeletonlord_down_2	0	316	450	32	32
+monsterpics/skeletonlord_left_1	0	350	450	32	32
+monsterpics/skeletonlord_left_2	0	384	450	32	32
+monsterpics/skeletonlord_right_1	0	418	450	32	32
+monsterpics/skeletonlord_right_2	0	452	450	32	32
+monsterpics/skeletonlord_up_1	0	486	450	32	32
+monsterpics/skeletonlord_up_2	0	520	450	32	32
+monsterpics/SkeletonWarrior BACK1	0	602	250	48	48
+monsterpics/SkeletonWarrior BACK2	0	652	250	48	48
+monsterpics/SkeletonWarrior BACK3	0	702	250	48	48
+monsterpics/SkeletonWarrior BACK4	0	752	250	48	48
+monsterpics/SkeletonWarrior FRONT1	0	802	250	48	48
+monsterpics/SkeletonWarrior FRONT2	0	852	250	48	48
+monsterpics/SkeletonWarrior FRONT3	0	802	250	48	48
+monsterpics/SkeletonWarrior FRONT4	0	902	250	48	48
+monsterpics/SkeletonWarrior LEFT1	0	952	250	48	48
+monsterpics/SkeletonWarrior LEFT2	0	1002	250	48	48
+monsterpics/SkeletonWarrior LEFT3	0	952	250	48	48
+monsterpics/SkeletonWarrior LEFT4	0	1052	250	48	48
+monsterpics/SkeletonWarrior RIGHT1	0	1102	250	48	48
+monsterpics/SkeletonWarrior RIGHT2	0	1152	250	48	48
+monsterpics/SkeletonWarrior RIGHT3	0	1102	250	48	48
+monsterpics/SkeletonWarrior RIGHT4	0	1202	250	48	48
+monsterpics/WinterAssasin BACK1	0	1252	250	48	48
+monsterpics/WinterAssasin BACK2	0	1302	250	48	48
+monsterpics/WinterAssasin BACK3	0	1252	250	48	48
+monsterpics/WinterAssasin BACK4	0	1352	250	48	48
+monsterpics/WinterAssasin FRONT1	0	1402	250	48	48
+monsterpics/WinterAssasin FRONT2	0	1452	250	48	48
+monsterpics/WinterAssasin FRONT3	0	1402	250	48	48
+monsterpics/WinterAssasin FRONT4	0	1502	250	48	48
+monsterpics/WinterAssasin LEFT1	0	1552	250	48	48
+monsterpics/WinterAssasin LEFT2	0	1602	250	48	48
+monsterpics/WinterAssasin LEFT3	0	1552	250	48	48
+monsterpics/WinterAssasin LEFT4	0	1652	250	48	48
+monsterpics/WinterAssasin RIGHT1	0	1702	250	48	48
+monsterpics/WinterAssasin RIGHT2	0	1752	250	48	48
+monsterpics/WinterAssasin RIGHT3	0	1702	250	48	48
+monsterpics/WinterAssasin RIGHT4	0	1802	250	48	48
+monsterpics/winterboss1	0	1852	250	48	48
+monsterpics/winterboss2	0	1902	250	48	48
+monsterpics/winterboss3	0	1952	250	48	48
+monsterpics/WinterWarrior BACK1	0	2	300	48	48
+monsterpics/WinterWarrior BACK2	0	52	300	48	48
+monsterpics/WinterWarrior BACK3	0	2	300	48	48
+monsterpics/WinterWarrior BACK4	0	102	300	48	48
+monsterpics/WinterWarrior FRONT1	0	152	300	48	48
+monsterpics/WinterWarrior FRONT2	0	202	300	48	48
+monsterpics/WinterWarrior FRONT3	0	152	300	48	48
+monsterpics/WinterWarrior FRONT4	0	252	300	48	48
+monsterpics/WinterWarrior LEFT1	0	302	300	48	48
+monsterpics/WinterWarrior LEFT2	0	352	300	48	48
+monsterpics/WinterWarrior LEFT3	0	302	300	48	48
+monsterpics/WinterWarrior LEFT4	0	402	300	48	48
+monsterpics/WinterWarrior RIGHT1	0	452	300	48	48
+monsterpics/WinterWarrior RIGHT2	0	502	300	48	48
+monsterpics/WinterWarrior RIGHT3	0	452	300	48	48
+monsterpics/WinterWarrior RIGHT4	0	552	300	48	48
+monsterpics/Zombie BACK1	0	602	300	48	48
+monsterpics/Zombie BACK2	0	652	300	48	48
+monsterpics/Zombie BACK3	0	602	300	48	48
+monsterpics/Zombie BACK4	0	702	300	48	48
+monsterpics/Zombie FRONT1	0	752	300	48	48
+monsterpics/Zombie FRONT2	0	802	300	48	48
+monsterpics/Zombie FRONT3	0	752	300	48	48
+monsterpics/Zombie FRONT4	0	852	300	48	48
+monsterpics/Zombie LEFT1	0	902	300	48	48
+monsterpics/Zombie LEFT2	0	952	300	48	48
+monsterpics/Zombie LEFT3	0	902	300	48	48
+monsterpics/Zombie LEFT4	0	1002	300	48	48
+monsterpics/Zombie RIGHT1	0	1052	300	48	48
+monsterpics/Zombie RIGHT2	0	1102	300	48	48
+monsterpics/Zombie RIGHT3	0	1052	300	48	48
+monsterpics/Zombie RIGHT4	0	1152	300	48	48
+monsterpics/ZombieWarrior BACK1	0	1202	300	48	48
+monsterpics/ZombieWarrior BACK2	0	1252	300	48	48
+monsterpics/ZombieWarrior BACK3	0	1202	300	48	48
+monsterpics/ZombieWarrior BACK4	0	1302	300	48	48
+monsterpics/ZombieWarrior FRONT1	0	1352	300	48	48
+monsterpics/ZombieWarrior FRONT2	0	1402	300	48	48
+monsterpics/ZombieWarrior FRONT3	0	1452	300	48	48
+monsterpics/ZombieWarrior FRONT4	0	1452	300	48	48
+monsterpics/ZombieWarrior LEFT1	0	1502	300	48	48
+monsterpics/ZombieWarrior LEFT2	0	1552	300	48	48
+monsterpics/ZombieWarrior LEFT3	0	1502	300	48	48
+monsterpics/ZombieWarrior LEFT4	0	1602	300	48	48
+monsterpics/ZombieWarrior RIGHT 4	0	1652	300	48	48
+monsterpics/ZombieWarrior RIGHT1	0	1702	300	48	48
+monsterpics/ZombieWarrior RIGHT2	0	1752	300	48	48
+monsterpics/ZombieWarrior RIGHT3	0	1702	300	48	48
+npc/femalechildNPC	0	738	450	24	24
+npc/formal_man BACK1	0	1802	300	48	48
+npc/formal_man BACK2	0	1852	300	48	48
+npc/formal_man BACK3	0	1802	300	48	48
+npc/formal_man BACK4	0	1902	300	48	48
+npc/formal_man FRONT1	0	1952	300	48	48
+npc/formal_man FRONT2	0	2	350	48	48
+npc/formal_man FRONT3	0	52	350	48	48
+npc/formal_man FRONT4	0	1952	300	48	48
+npc/formal_man RIGHT1	0	102	350	48	48
+npc/formal_man RIGHT2	0	152	350	48	48
+npc/formal_man RIGHT3	0	102	350	48	48
+npc/formal_man RIGHT4	0	202	350	48	48
+npc/forman_man LEFT1	0	252	350	48	48
+npc/forman_man LEFT2	0	302	350	48	48
+npc/forman_man LEFT3	0	252	350	48	48
+npc/forman_man LEFT4	0	352	350	48	48
+npc/gentleMan BACK1	0	402	350	48	48
+npc/gentleMan BACK2	0	452	350	48	48
+npc/gentleMan BACK3	0	402	350	48	48
+npc/gentleMan BACK4	0	502	350	48	48
+npc/gentleMan FRONT1	0	552	350	48	48
+npc/gentleMan FRONT2	0	602	350	48	48
+npc/gentleMan FRONT3	0	552	350	48	48
+npc/gentleMan FRONT4	0	652	350	48	48
+npc/gentleMan LEFT1	0	702	350	48	48
+npc/gentleMan LEFT2	0	752	350	48	48
+npc/gentleMan LEFT3	0	702	350	48	48
+npc/gentleMan LEFT4	0	802	350	48	48
+npc/gentleMan RIGHT1	0	852	350	48	48
+npc/gentleMan RIGHT2	0	902	350	48	48
+npc/gentleMan RIGHT3	0	852	350	48	48
+npc/gentleMan RIGHT4	0	952	350	48	48
+npc/guard1	0	1002	350	48	48
+npc/guard11	0	1052	350	48	48
+npc/guard13	0	1102	350	48	48
+npc/guard15	0	1102	350	48	48
+npc/guard3	0	1002	350	48	48
+npc/guard5	0	1152	350	48	48
+npc/guard7	0	1152	350	48	48
+npc/guard9	0	1052	350	48	48
+npc/merchant	0	1202	350	48	48
+npc/Monk BACK1	0	1252	350	48	48
+npc/Monk BACK2	0	1302	350	48	48
+npc/Monk BACK3	0	1252	350	48	48
+npc/Monk BACK4	0	1352	350	48	48
+npc/Monk FRONT1	0	1402	350	48	48
+npc/Monk FRONT2	0	1452	350	48	48
+npc/Monk FRONT3	0	1402	350	48	48
+npc/Monk FRONT4	0	1502	350	48	48
+npc/Monk LEFT1	0	1552	350	48	48
+npc/Monk LEFT2	0	1602	350	48	48
+npc/Monk LEFT3	0	1552	350	48	48
+npc/Monk LEFT4	0	1652	350	48	48
+npc/Monk RIGHT1	0	1702	350	48	48
+npc/Monk RIGHT2	0	1752	350	48	48
+npc/Monk RIGHT3	0	1702	350	48	48
+npc/Monk RIGHT4	0	1802	350	48	48
+npc/MonkAssistant BACK1	0	1852	350	48	48
+npc/MonkAssistant BACK2	0	1902	350	48	48
+npc/MonkAssistant BACK3	0	1852	350	48	48
+npc/MonkAssistant BACK4	0	1952	350	48	48
+npc/MonkAssistant FRONT1	0	2	400	48	48
+npc/MonkAssistant FRONT2	0	52	400	48	48
+npc/MonkAssistant FRONT3	0	2	400	48	48
+npc/MonkAssistant FRONT4	0	102	400	48	48
+npc/MonkAssistant LEFT1	0	152	400	48	48
+npc/MonkAssistant LEFT2	0	202	400	48	48
+npc/MonkAssistant LEFT3	0	152	400	48	48
+npc/MonkAssistant LEFT4	0	252	400	48	48
+npc/MonkAssistant RIGHT1	0	302	400	48	48
+npc/MonkAssistant RIGHT2	0	352	400	48	48
+npc/MonkAssistant RIGHT3	0	302	400	48	48
+npc/MonkAssistant RIGHT4	0	402	400	48	48
+npc/oldman_down_1	0	950	450	16	16
+npc/oldman_down_2	0	968	450	16	16
+npc/oldman_left_1	0	986	450	16	16
+npc/oldman_left_2	0	1004	450	16	16
+npc/oldman_right_1	0	1022	450	16	16
+npc/oldman_right_2	0	1040	450	16	16
+npc/oldman_up_1	0	1058	450	16	16
+npc/oldman_up_2	0	1076	450	16	16
+npc/winterNPC	0	688	2	46	69
+npc/womanNPC	0	452	400	48	48
+objects/axe	0	502	400	48	48
+objects/boots	0	1094	450	16	16
+objects/boulder2	0	552	400	48	48
+objects/BRIDGEchest1	0	602	400	48	48
+objects/BRIDGEchest2	0	652	400	48	48
+objects/BRIDGEkey	0	702	400	48	48
+objects/BRIGETicket	0	752	400	48	48
+objects/CAVEchest1	0	802	400	48	48
+objects/CAVEchest2	0	852	400	48	48
+objects/CAVEkey	0	902	400	48	48
+objects/CAVETicket	0	952	400	48	48
+objects/chest (OLD)	0	1112	450	16	16
+objects/chest	0	1130	450	16	16
+objects/chest_opened	0	1148	450	16	16
+objects/coin_bronze	0	1166	450	16	16
+objects/DESERTchest1	0	1002	400	48	48
+objects/DESERTchest2	0	1052	400	48	48
+objects/DESERTkey	0	1102	400	48	48
+objects/DESERTTicket	0	1152	400	48	48
+objects/door	0	1184	450	16	16
+objects/door_iron	0	1202	450	16	16
+objects/empty_1	0	2	2	96	96
+objects/empty_2	0	100	2	96	96
+objects/empty_3	0	198	2	96	96
+objects/FOREST1	0	1202	400	48	48
+objects/FOREST2	0	1252	400	48	48
+objects/FORESTkey	0	1302	400	48	48
+objects/FORESTTicket	0	1352	400	48	48
+objects/heart_blank	0	1220	450	16	16
+objects/heart_full	0	1238	450	16	16
+objects/heart_half	0	1256	450	16	16
+objects/key	0	1402	400	48	48
+objects/lantern	0	1274	450	16	16
+objects/portion_red	0	1452	400	48	48
+objects/potion_blue	0	1502	400	48	48
+objects/potion_orange	0	1552	400	48	48
+objects/potion_purple	0	1602	400	48	48
+objects/potion_red	0	1652	400	48	48
+objects/red_1	0	296	2	96	96
+objects/red_2	0	394	2	96	96
+objects/red_3	0	492	2	96	96
+objects/red_4	0	590	2	96	96
+objects/shield_blue	0	1702	400	48	48
+objects/shield_wood	0	1752	400	48	48
+objects/sword_normal	0	1802	400	48	48
+objects/tent	0	1292	450	16	16
+objects/TicketWinter	0	1852	400	48	48
+objects/warren8	0	554	450	32	32
+objects/WINTERchest1	0	1902	400	48	48
+objects/WINTERchest2	0	1952	400	48	48
+objects/WINTERkey	0	2	450	48	48

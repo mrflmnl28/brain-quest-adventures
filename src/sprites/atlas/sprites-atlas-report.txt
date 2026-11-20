@@ -1,0 +1,6 @@
+sprites found: 437
+unique images: 355
+collapsed duplicates: 82
+pages: 1 x 2048x2048
+skipped large: 3
+skipped list: playerpic/background.png:807x453, playerpic/background2.png:806x453, playerpic/forest_dialogue.png:818x280

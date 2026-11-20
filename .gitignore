@@ -1,0 +1,25 @@
+# NetBeans / Ant build output
+build/
+dist/
+bin/
+tools/classes/
+*.class
+
+# NetBeans per-machine settings
+nbproject/private/
+
+# Runtime settings written by the game (fullscreen, volume)
+config.txt
+
+# Runtime data (local Derby DB, crash logs)
+derby-data/
+logs/
+
+# Generated tool artifacts
+tools/*.png
+tools/__pycache__/
+
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
