@@ -2,7 +2,18 @@
 
 A 2D top-down adventure RPG written in Java (Swing/AWT) and built with Apache Ant.
 
-![Forest region](docs/screenshots/forest.png)
+## The five regions
+
+Each region has its own title-screen panorama, tileset, weather and boss dungeon.
+
+| | |
+| :---: | :---: |
+| **Deep Forest**<br>*Ancient river crossing* | **Frostpeak**<br>*The icebound pass* |
+| ![Deep Forest title screen](docs/screenshots/deep-forest.png) | ![Frostpeak title screen](docs/screenshots/frostpeak.png) |
+| **Sunscorch Desert**<br>*The sunken ruins* | **Windward Cliff**<br>*The rope bridges* |
+| ![Sunscorch Desert title screen](docs/screenshots/sunscorch-desert.png) | ![Windward Cliff title screen](docs/screenshots/windward-cliff.png) |
+| **Ember Cavern**<br>*Below the roots* | |
+| ![Ember Cavern title screen](docs/screenshots/ember-cavern.png) | |
 
 ## Features
 
