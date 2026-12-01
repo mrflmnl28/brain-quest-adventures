@@ -6,12 +6,24 @@ import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.RadialGradientPaint;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.List;
 import my2dgame.Gamepanel;
 
 
 public class Lighting {
     Gamepanel gp;
     BufferedImage darknessFilter;
+    private BufferedImage dynamicFilter;
+    private final List<int[]> worldLightsScratch = new ArrayList<>();
+    private static final float[] CUTOUT_FRACTIONS = {0.0f, 0.32f, 0.66f, 1.0f};
+    private static final Color[] CUTOUT_COLORS = {
+            new Color(0, 0, 0, 242),
+            new Color(0, 0, 0, 186),
+            new Color(0, 0, 0, 86),
+            new Color(0, 0, 0, 0)
+    };
+    private static final float[] BLOOM_FRACTIONS = {0.0f, 0.24f, 0.62f, 1.0f};
     public int dayCounter;
     public float filterAlpha = 0f;
     
@@ -48,11 +60,11 @@ public class Lighting {
         darknessFilter = new BufferedImage(gp.screenWidth, gp.screenHeight, BufferedImage.TYPE_INT_ARGB_PRE);
         Graphics2D g2 = (Graphics2D)darknessFilter.getGraphics();
         
-        int radius = gp.player.currentLight == null ? -1 : gp.player.currentLight.lightRadius;
+        int radius = gp.player != null ? gp.player.getEffectiveLightRadius() : -1;
         int centerX = lightCenterX();
         int centerY = lightCenterY();
 
-        if(gp.player.currentLight == null){
+        if (radius <= 0) {
             g2.setColor(new Color(0,0,0.1f,0.98f));
             g2.fillRect(0, 0, gp.screenWidth, gp.screenHeight);
         } else {
@@ -119,7 +131,7 @@ public class Lighting {
         if (gp.player.lightUpdated) {
             return true;
         }
-        int radius = gp.player.currentLight == null ? -1 : gp.player.currentLight.lightRadius;
+        int radius = gp.player != null ? gp.player.getEffectiveLightRadius() : -1;
         return radius != lastRadius
                 || lightCenterX() != lastCenterX
                 || lightCenterY() != lastCenterY
@@ -146,6 +158,53 @@ public class Lighting {
         filterAlpha = Math.max(0f, Math.min(1f, filterAlpha));
     }
 
+    private void ensureDynamicFilter() {
+        if (dynamicFilter == null
+                || dynamicFilter.getWidth() != gp.screenWidth
+                || dynamicFilter.getHeight() != gp.screenHeight) {
+            dynamicFilter = new BufferedImage(gp.screenWidth, gp.screenHeight, BufferedImage.TYPE_INT_ARGB_PRE);
+        }
+    }
+
+    /** Collects visible world light sources in screen space: {screenX, screenY, radiusPx, style}. */
+    private List<int[]> collectVisibleWorldLights() {
+        worldLightsScratch.clear();
+        if (gp.player == null) return worldLightsScratch;
+
+        List<int[]> raw = new ArrayList<>();
+        if (gp.worldNodes != null) {
+            gp.worldNodes.collectWorldLights(gp.currentMap, raw);
+        }
+        if (gp.placeables != null) {
+            gp.placeables.collectWorldLights(gp.currentMap, raw);
+        }
+        if (gp.bombs != null) {
+            gp.bombs.collectOverworldLights(gp.currentMap, raw);
+        }
+        if (raw.isEmpty()) return worldLightsScratch;
+
+        double camX = (gp.cameraFollowingPlayer || gp.cameraFocusTarget == null)
+                ? gp.player.worldx - gp.player.screenX
+                : gp.cameraFocusTarget.worldx - gp.screenWidth / 2.0 + gp.PlayerTileSize / 2.0;
+        double camY = (gp.cameraFollowingPlayer || gp.cameraFocusTarget == null)
+                ? gp.player.worldy - gp.player.screenY
+                : gp.cameraFocusTarget.worldy - gp.screenHeight / 2.0 + gp.PlayerTileSize / 2.0;
+
+        for (int[] w : raw) {
+            int sx = (int) Math.round(w[0] - camX);
+            int sy = (int) Math.round(w[1] - camY);
+            int baseRad = w[2];
+            // Subtle warm organic lantern/fire shimmer
+            int flicker = (int) Math.round(Math.sin(gp.frameCount * 0.09 + w[0] * 0.05) * (w[3] == 1 ? 7.0 : 3.5));
+            int rad = Math.max(48, baseRad + flicker);
+            if (sx + rad < 0 || sx - rad > gp.screenWidth || sy + rad < 0 || sy - rad > gp.screenHeight) {
+                continue;
+            }
+            worldLightsScratch.add(new int[]{sx, sy, rad, w[3]});
+        }
+        return worldLightsScratch;
+    }
+
     public void update(){
         if (lightSourceNeedsRebuild()) {
             setLightSource();
@@ -157,15 +216,57 @@ public class Lighting {
     
     public void draw(Graphics2D g2){
         boolean outdoor = gp.currentArea == gp.outside || gp.currentArea == gp.lobby;
+        float effectiveAlpha = 0f;
         if (outdoor) {
-            // Broad daylight has nothing to composite. This used to blit a
-            // full-screen transparent image every frame.
+            // Broad daylight has nothing to composite.
             if (filterAlpha > 0.001f && darknessFilter != null) {
-                g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, filterAlpha));
-                g2.drawImage(darknessFilter, 0, 0, null);
+                effectiveAlpha = filterAlpha;
             }
         } else if (gp.currentArea == gp.dungeon && darknessFilter != null) {
-            g2.drawImage(darknessFilter, 0, 0, null);
+            effectiveAlpha = 1f;
+        }
+
+        if (effectiveAlpha > 0.001f && darknessFilter != null) {
+            List<int[]> visibleLights = collectVisibleWorldLights();
+            if (visibleLights.isEmpty()) {
+                g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, effectiveAlpha));
+                g2.drawImage(darknessFilter, 0, 0, null);
+            } else {
+                ensureDynamicFilter();
+                Graphics2D dg = dynamicFilter.createGraphics();
+                dg.setComposite(AlphaComposite.Src);
+                dg.drawImage(darknessFilter, 0, 0, null);
+                // Punch smooth additive/multiplicative radial cutouts for each harbor lantern, campfire & furnace
+                dg.setComposite(AlphaComposite.DstOut);
+                for (int[] light : visibleLights) {
+                    int lx = light[0];
+                    int ly = light[1];
+                    float rad = light[2];
+                    dg.setPaint(new RadialGradientPaint(lx, ly, rad, CUTOUT_FRACTIONS, CUTOUT_COLORS));
+                    dg.fillOval((int) (lx - rad), (int) (ly - rad), (int) (rad * 2), (int) (rad * 2));
+                }
+                dg.dispose();
+
+                g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, effectiveAlpha));
+                g2.drawImage(dynamicFilter, 0, 0, null);
+
+                // Warm golden harbor lantern / firelight ambient bloom over the night scene
+                g2.setComposite(AlphaComposite.SrcOver);
+                for (int[] light : visibleLights) {
+                    int lx = light[0];
+                    int ly = light[1];
+                    float rad = light[2] * 0.72f;
+                    boolean fire = light[3] == 1;
+                    int aCore = Math.min(255, (int) Math.round((fire ? 96 : 82) * effectiveAlpha));
+                    int aMid  = Math.min(255, (int) Math.round((fire ? 46 : 38) * effectiveAlpha));
+                    int aSoft = Math.min(255, (int) Math.round((fire ? 16 : 14) * effectiveAlpha));
+                    Color[] bloomColors = fire
+                            ? new Color[]{new Color(255, 198, 96, aCore), new Color(255, 148, 48, aMid), new Color(235, 102, 28, aSoft), new Color(235, 102, 28, 0)}
+                            : new Color[]{new Color(255, 240, 170, aCore), new Color(255, 206, 98, aMid), new Color(245, 172, 64, aSoft), new Color(245, 172, 64, 0)};
+                    g2.setPaint(new RadialGradientPaint(lx, ly, rad, BLOOM_FRACTIONS, bloomColors));
+                    g2.fillOval((int) (lx - rad), (int) (ly - rad), (int) (rad * 2), (int) (rad * 2));
+                }
+            }
         }
 
         g2.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));

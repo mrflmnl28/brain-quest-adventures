@@ -69,7 +69,7 @@ public class objBoulder extends Entity {
         this.gp = gp;
         type = type_obstacle;
         name = objName;
-        down1 = setup("objects/boulder2", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = WorldPixelSprites.get("puzzle_boulder", gp.PlayerTileSize, gp.PlayerTileSize);
         collision = true;
 
         solidArea.x = 5;

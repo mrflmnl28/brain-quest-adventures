@@ -16,7 +16,7 @@ public class objBluePotion extends Entity {
         value = 3;
         price = 25;
         stackable = true;
-        down1 = setup("objects/potion_blue", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("potion_blue", gp.PlayerTileSize);
         description = "{Blue Potion}\nTemporarily increases \nyour defense by " + value + ".\nLasts for 15 seconds.";
     }
     

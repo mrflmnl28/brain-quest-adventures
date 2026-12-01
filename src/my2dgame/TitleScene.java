@@ -160,6 +160,10 @@ public final class TitleScene {
         try {
             gp.tileM.drawView(g, scene.map, scene.viewX - PAD, scene.viewY,
                     STRIP_W, DESIGN_H, 0);
+            if (gp.worldNodes != null) {
+                gp.worldNodes.drawTreesForView(g, scene.map, scene.viewX - PAD, scene.viewY,
+                        STRIP_W, DESIGN_H);
+            }
             // Bake tint and vignette once across the whole pannable strip. A
             // 960px plate left interior borders that slid into view while the
             // camera panned; grading the full 1160px means no seams.

@@ -10,7 +10,7 @@ public class objShield extends Entity{
         super(gp);
          type = type_shield;
         name = objName;
-        down1 = setup("objects/shield_wood", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("shield_wood", gp.PlayerTileSize);
         defenseValue = 1;
         price = 10;
         description = "{" + name + "}\n An old Shield";

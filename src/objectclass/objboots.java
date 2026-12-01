@@ -9,7 +9,7 @@ public class objboots extends Entity{
     public objboots(Gamepanel gp){
         super(gp);
         name = objName;
-        down1 = setup("objects/boots" , gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("boots", gp.PlayerTileSize);
         
     }
 }

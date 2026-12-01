@@ -227,10 +227,22 @@ public class assetsetter {
     }
 
     public void setMonster(){
-        int mapNum = 0;
+        int mapNum = 2;
         int i = 0;
 
+        // Phase 1 real-time combat sparring slimes on the extension hub (map 2).
+        gp.monster[mapNum][i] = new Green_Slime(gp);
+        gp.monster[mapNum][i].worldx = gp.PlayerTileSize * 21;
+        gp.monster[mapNum][i].worldy = gp.PlayerTileSize * 42;
+        i++;
+
+        gp.monster[mapNum][i] = new Green_Slime(gp);
+        gp.monster[mapNum][i].worldx = gp.PlayerTileSize * 23;
+        gp.monster[mapNum][i].worldy = gp.PlayerTileSize * 18;
+        i++;
+
         mapNum = 6;
+        i = 0;
   
         //orc
         gp.monster[mapNum][i] = new Orc(gp);

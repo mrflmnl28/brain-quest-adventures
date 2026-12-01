@@ -20,7 +20,7 @@ public class objCoinBronze extends Entity {
         name = objName;
         this.value = value;
         stackable = true;
-        down1 = setup("objects/coin_bronze", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("coin_bronze", gp.PlayerTileSize);
         description = "[" + name + "]\nA bronze coin worth " + value + ".";
     }
 

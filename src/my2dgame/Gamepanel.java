@@ -41,8 +41,30 @@ public class Gamepanel extends JPanel implements Runnable{
     public Player player = new Player(this, keyH);
     public assetsetter asetter = new assetsetter(this);
     public CollisionCheck checker = new CollisionCheck(this);
-    public Entity obj[][] = new Entity[maxMap][50];
+    public Entity obj[][] = new Entity[maxMap][120];
     public EntityGenerator eGenerator = new EntityGenerator(this);
+    public world.WorldNodeManager worldNodes = new world.WorldNodeManager(this);
+    public world.PlaceableManager placeables = new world.PlaceableManager(this);
+    public crafting.CraftingSystem crafting = new crafting.CraftingSystem(this);
+    public systems.CalendarWeather calendarWeather = new systems.CalendarWeather();
+    public systems.LuckSystem luck = new systems.LuckSystem();
+    public systems.ProfessionSystem professions = new systems.ProfessionSystem(this);
+    public farming.FarmManager farmManager = new farming.FarmManager(this);
+    public ranch.RanchManager ranch = new ranch.RanchManager(this);
+    public farming.ShippingSystem shipping = new farming.ShippingSystem();
+    public fishing.FishingSystem fishing = new fishing.FishingSystem(this);
+    public mining.MineSystem mine = new mining.MineSystem(this);
+    public mining.BombSystem bombs = new mining.BombSystem(this);
+    public guild.MonsterSlayerGuild guild = new guild.MonsterSlayerGuild(this);
+    public mining.BlacksmithSystem blacksmith = new mining.BlacksmithSystem(this);
+    public restoration.RestorationSystem restoration = new restoration.RestorationSystem(this);
+    public restoration.NoticeboardSystem noticeboard = new restoration.NoticeboardSystem(this);
+    public combat.FighterCombatSystem fighterCombat = new combat.FighterCombatSystem(this);
+    public combat.RangerCombatSystem rangerCombat = new combat.RangerCombatSystem(this);
+    public combat.ScholarCombatSystem scholarCombat = new combat.ScholarCombatSystem(this);
+    public combat.WandererCombatSystem wandererCombat = new combat.WandererCombatSystem(this);
+    public vfx.LifeSkillVfxManager lifeVfx = new vfx.LifeSkillVfxManager(this);
+    public int dayNumber = 1;
     public Entity npc[][] = new Entity[maxMap][10];
     public Entity monster[][] = new Entity[maxMap][500];
     ArrayList<Entity> entitylist = new ArrayList<>();
@@ -55,7 +77,7 @@ public class Gamepanel extends JPanel implements Runnable{
     public BossDefeatEffect defeatEffect;
     public LeafWindEffect leafeffect;
     public ForestWindEffect forestEffect;
-    EnvironmentManager eManager = new EnvironmentManager(this);
+    public EnvironmentManager eManager = new EnvironmentManager(this);
     public boolean fullScreen = false;
     
     config Config  = new config(this);
@@ -119,6 +141,17 @@ public class Gamepanel extends JPanel implements Runnable{
     public final int LeaderBoardState = 17;
     //MODIFIED 5-12-2025(WARREN)
     public final int cutsceneState = 18;
+    public final int craftingState = 19;
+    public final int chestState = 20;
+    public final int fishingState = 21;
+    public final int mineState = 22;
+    public final int blacksmithState = 23;
+    public final int restorationState = 24;
+    public final int noticeboardState = 25;
+    public final int guildState = 26;
+    public final int ranchShopState = 27;
+    public final int tackleShopState = 28;
+    public final int professionState = 29;
     //MODIFIED 5-12-2025(WARREN)
     public boolean bossBattleOn = false;
      // Transition effects
@@ -170,6 +203,8 @@ public class Gamepanel extends JPanel implements Runnable{
         asetter.setObject();
         asetter.setNpc();
         asetter.setMonster();
+        worldNodes.populateDefaults();
+        ranch.syncBuildingsToWorld();
         eManager.setup();
         playMusic(0);
         snowEffect = new SnowEffect(this);
@@ -489,9 +524,78 @@ public class Gamepanel extends JPanel implements Runnable{
         ui.timeStart = false; 
         ui.timingActive = false;
         if(restart == true){
+            dayNumber = 1;
+            calendarWeather.reset();
+            luck.reset();
+            professions.reset();
+            farmManager.clear();
+            ranch.reset();
+            placeables.clear();
+            shipping.reset();
+            fishing.cancel();
+            mine.reset();
+            bombs.clearAll();
+            guild.reset();
+            restoration.reset();
+            noticeboard.reset();
+            fighterCombat.reset();
+            rangerCombat.reset();
+            scholarCombat.reset();
+            wandererCombat.reset();
+            lifeVfx.clearAll();
             player.setDefaultValues();
             asetter.setObject();
+            worldNodes.populateDefaults();
         }    
+    }
+
+    /**
+     * Advances to the next morning (triggered by sleeping in a tent or passing out from exhaustion).
+     * Settles Shipping Bin overnight payout, advances Season/Weather, grows watered crops & trees,
+     * respawns daily forage/dig spots, restores HP & Stamina, and announces skill level-ups.
+     */
+    public void advanceDay(boolean passedOut) {
+        int completedDay = dayNumber;
+        farming.ShippingSystem.DaySummary summary = shipping.settleOvernight(completedDay);
+        if (summary.totalGold > 0) {
+            player.coin += summary.totalGold;
+            player.fieldJournal.recordGoldShipped(summary.totalGold);
+            ui.addMessage("Shipping Payout: +" + summary.totalGold + "g (" + summary.itemsShipped + " items)",
+                    new Color(255, 224, 96));
+        }
+
+        dayNumber++;
+        calendarWeather.advanceOneDay();
+        luck.rollForDay(calendarWeather.year, calendarWeather.season, calendarWeather.dayOfSeason, dayNumber);
+        if (eManager != null && eManager.lighting != null) {
+            eManager.lighting.dayCounter = 0;
+            eManager.lighting.recalculateDayStateFromCounter();
+        }
+        if (passedOut) {
+            player.stamina = Math.max(1, player.maxStamina / 2);
+            player.life = Math.max(player.life, Math.max(1, player.maxLife / 2));
+            player.exhausted = true;
+            player.passOutCount++;
+            ui.addMessage(calendarWeather.getHudLabel() + " — Passed out! Woke at half energy.", new Color(255, 168, 92));
+        } else {
+            player.stamina = player.maxStamina;
+            player.life = player.maxLife;
+            player.exhausted = false;
+            ui.addMessage(calendarWeather.getHudLabel() + (calendarWeather.isRainy() ? " — Rain auto-watered crops!" : " — Rested!"),
+                    calendarWeather.isRainy() ? new Color(128, 212, 255) : new Color(165, 250, 165));
+        }
+        farmManager.onNewDay(calendarWeather.season, calendarWeather.isRainy(), dayNumber);
+        ranch.onNewDay(calendarWeather.season, calendarWeather.isRainy());
+        placeables.onNewDay();
+        worldNodes.onNewDay();
+        for (String lvMsg : player.skills.consumePendingLevelUps()) {
+            ui.addMessage("SKILL UP! " + lvMsg, new Color(255, 224, 96));
+        }
+        professions.checkAndGrantMilestones(player);
+        if (professions.hasPendingChoice(player)) {
+            ui.addMessage("New Profession unlocked! Open Journal [Q] -> SKILLS -> [P] to choose!",
+                    new Color(228, 168, 255));
+        }
     } 
     public void startTransition(int targetState) {
         isTransitioning = true;
@@ -555,6 +659,12 @@ public class Gamepanel extends JPanel implements Runnable{
            
            //player 
             player.update();
+            fighterCombat.update(false);
+            rangerCombat.update(false);
+            scholarCombat.update(false);
+            wandererCombat.update(false);
+            bombs.update(false);
+            lifeVfx.update(false);
              // Update NPCs
             for (int i = 0; i < npc[1].length; i++) {
                 if (npc[currentMap][i] != null) {
@@ -566,7 +676,13 @@ public class Gamepanel extends JPanel implements Runnable{
             for (int i = 0; i < monster[1].length; i++) {
                 if (monster[currentMap][i] != null) {
                     if (monster[currentMap][i].alive == true && monster[currentMap][i].dying == false) {
+                        if (monster[currentMap][i].markTicks > 0) monster[currentMap][i].markTicks--;
+                        if (monster[currentMap][i].slowTicks > 0) monster[currentMap][i].slowTicks--;
+                        if (monster[currentMap][i].freezeTicks > 0) monster[currentMap][i].freezeTicks--;
+                        if (monster[currentMap][i].resonanceTicks > 0) monster[currentMap][i].resonanceTicks--;
                         monster[currentMap][i].update();
+                    } else if (monster[currentMap][i].alive == true && monster[currentMap][i].dying == true) {
+                        monster[currentMap][i].updateDying();
                     }
                     if (monster[currentMap][i].alive == false) {
                         monster[currentMap][i] = null;
@@ -588,8 +704,37 @@ public class Gamepanel extends JPanel implements Runnable{
                     }
                 }
             }
+            // Update interactive Stardew-style world nodes (trees, clumps, dig spots), farms & placed machines
+            worldNodes.updateCurrentMap();
+            farmManager.update();
+            ranch.update();
+            placeables.updateAll();
+            if (shipping.summaryDisplayTicks > 0) {
+                shipping.summaryDisplayTicks--;
+            }
+            if (fishing.catchBannerTicks > 0) {
+                fishing.catchBannerTicks--;
+            }
+
             //eManager
             eManager.update();
+        }
+        else if (gameState == fishingState) {
+            fishing.update();
+            lifeVfx.update(false);
+            placeables.updateAll();
+            player.updateBuffEffects();
+        }
+        else if (gameState == mineState) {
+            mine.update();
+            fighterCombat.update(true);
+            rangerCombat.update(true);
+            scholarCombat.update(true);
+            wandererCombat.update(true);
+            bombs.update(true);
+            lifeVfx.update(true);
+            placeables.updateAll();
+            player.updateBuffEffects();
         }
        
         else if (gameState == qnaPauseState || gameState == qnaState) {
@@ -712,6 +857,16 @@ public class Gamepanel extends JPanel implements Runnable{
         g2.drawImage(vignette, 0, 0, null);
     }
 
+    private void drawRainWeather(Graphics2D g2) {
+        g2.setColor(new Color(148, 206, 255, 110));
+        int offset = (int) ((frameCount * 11) % 64);
+        for (int i = 0; i < 65; i++) {
+            int rx = (i * 97 + offset * 3) % screenWidth;
+            int ry = (i * 53 + offset * 7) % screenHeight;
+            g2.drawLine(rx, ry, rx - 4, ry + 14);
+        }
+    }
+
     public void drawToTempScreen(){ 
         long profileStart = PROFILE ? System.nanoTime() : 0;
         // Nearest-neighbour keeps 48px pixel art crisp when the backbuffer is
@@ -731,6 +886,8 @@ public class Gamepanel extends JPanel implements Runnable{
         }else{  
             //tiles
             tileM.draw(g2);
+            worldNodes.drawPierSeaOverlay(g2);
+            farmManager.drawCurrentMap(g2);
             long afterTiles = PROFILE ? System.nanoTime() : 0;
             if (ui.isDamagePitQnA) {
                 ui.drawDamagePitEffect(g2);
@@ -756,15 +913,34 @@ public class Gamepanel extends JPanel implements Runnable{
                     entitylist.add(monster[currentMap][i]);
                 }
             }
+
+            worldNodes.collectDrawableEntities(currentMap, entitylist);
+            placeables.collectDrawableEntities(currentMap, entitylist);
+            ranch.collectDrawableEntities(currentMap, entitylist);
             
             //sorting
             entitylist.sort(Y_SORT);
             lastEntityCount = entitylist.size();
 
+            // Under-entity combat & life-skill VFX
+            fighterCombat.vfx.drawOverworldLayer(g2, true);
+            rangerCombat.drawOverworldLayer(g2, true);
+            scholarCombat.drawOverworldLayer(g2, true);
+            wandererCombat.drawOverworldLayer(g2, true);
+            bombs.drawOverworldLayer(g2, true);
+            lifeVfx.drawOverworldLayer(g2, true);
+
             // draw entities
             for(int i = 0; i < entitylist.size(); i++){
                 entitylist.get(i).draw(g2);
             }
+            // Over-entity combat & life-skill VFX
+            rangerCombat.drawOverworldLayer(g2, false);
+            scholarCombat.drawOverworldLayer(g2, false);
+            wandererCombat.drawOverworldLayer(g2, false);
+            fighterCombat.vfx.drawOverworldLayer(g2, false);
+            bombs.drawOverworldLayer(g2, false);
+            lifeVfx.drawOverworldLayer(g2, false);
             long afterEntities = PROFILE ? System.nanoTime() : 0;
             
             entitylist.clear(); 
@@ -788,6 +964,9 @@ public class Gamepanel extends JPanel implements Runnable{
             }
             if (defeatEffect != null) {
                 defeatEffect.draw(g2, screenWidth, screenHeight);
+            }
+            if (calendarWeather.isRainy() && (currentArea == outside || currentArea == lobby)) {
+                drawRainWeather(g2);
             }
            
             if (DEBUG) {
@@ -858,7 +1037,6 @@ public class Gamepanel extends JPanel implements Runnable{
     public void playMusic(int i){
         music.stop();
         music.setFile(i);
-        music.play();
         music.loop();
     }
     
@@ -867,9 +1045,10 @@ public class Gamepanel extends JPanel implements Runnable{
         music.fadeOutAndStop(2000);
     }
     
-    //sound effect
+    //sound effect (guard against accidentally playing full-length BGM tracks on the SE channel)
     public void playSE(int i){
-        se.setFile(i);
+        int slot = Sounds.isMusicSlot(i) ? Sounds.SFX_HIT_SWING : i;
+        se.setFile(slot);
         se.play();
     }
     //MODIFIED 5-10-2025(WARREN)

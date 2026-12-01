@@ -2,7 +2,8 @@
 # Usage:  powershell -ExecutionPolicy Bypass -File tools\build.ps1
 param(
     [switch]$SkipAtlas,
-    [switch]$SkipCompile
+    [switch]$SkipCompile,
+    [switch]$SkipValidate
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,7 +40,25 @@ if (-not $SkipAtlas) {
 New-Item -ItemType Directory -Force -Path (Join-Path $bin 'uiassets') | Out-Null
 Copy-Item -Force -Recurse (Join-Path $src 'uiassets\*') (Join-Path $bin 'uiassets')
 
-Invoke-Step 'validate assets' { python (Join-Path $PSScriptRoot 'validate_assets.py') --root $root }
+# Runtime layered hero sprites (native 24x24 PNGs under /playerpic/heroes).
+$heroSrc = Join-Path $src 'playerpic\heroes'
+if (Test-Path $heroSrc) {
+    $heroBin = Join-Path $bin 'playerpic\heroes'
+    New-Item -ItemType Directory -Force -Path $heroBin | Out-Null
+    Copy-Item -Force -Recurse (Join-Path $heroSrc '*') $heroBin
+}
+
+# Runtime pixel-art combat VFX sheets (native integer PNGs under /vfx).
+$vfxSrc = Join-Path $src 'vfx'
+if (Test-Path $vfxSrc) {
+    $vfxBin = Join-Path $bin 'vfx'
+    New-Item -ItemType Directory -Force -Path $vfxBin | Out-Null
+    Copy-Item -Force -Recurse (Join-Path $vfxSrc '*') $vfxBin
+}
+
+if (-not $SkipValidate) {
+    Invoke-Step 'validate assets' { python (Join-Path $PSScriptRoot 'validate_assets.py') --root $root }
+}
 
 if (-not $SkipCompile) {
     New-Item -ItemType Directory -Force -Path $bin | Out-Null

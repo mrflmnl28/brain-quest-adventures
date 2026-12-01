@@ -44,8 +44,9 @@ public class CheatLoginTest {
         }
 
         gp.drawToTempScreen();
-        ImageIO.write(gp.captureFrame(), "png", new File("D:\\My2dGame\\tools\\cheat-login.png"));
-        System.out.println("frame saved: tools/cheat-login.png");
+        File outFile = new File("tools", "cheat-login.png");
+        ImageIO.write(gp.captureFrame(), "png", outFile);
+        System.out.println("frame saved: " + outFile.getPath());
         System.exit(0);
     }
 }

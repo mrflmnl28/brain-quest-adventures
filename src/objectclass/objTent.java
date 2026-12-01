@@ -14,7 +14,7 @@ public class objTent extends Entity {
         
         type = type_consumable;
         name = objName;
-        down1 = setup("objects/tent", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("tent", gp.PlayerTileSize);
         description = "{Tent}\nYou can sleep until\nnext morning.";
         price = 300;
         stackable = true;

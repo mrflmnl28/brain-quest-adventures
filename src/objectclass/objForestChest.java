@@ -14,8 +14,8 @@ public class objForestChest extends Entity {
         this.gp = gp;
         type = type_obstacle;
         name = objName;
-        image = setup("objects/FOREST1", gp.PlayerTileSize, gp.PlayerTileSize);
-        image2 = setup("objects/FOREST2", gp.PlayerTileSize, gp.PlayerTileSize);
+        image = WorldPixelSprites.get("chest_forest_closed", gp.PlayerTileSize, gp.PlayerTileSize);
+        image2 = WorldPixelSprites.get("chest_forest_open", gp.PlayerTileSize, gp.PlayerTileSize);
         down1 = image;
         collision = true;
         lootItems = new ArrayList<>();

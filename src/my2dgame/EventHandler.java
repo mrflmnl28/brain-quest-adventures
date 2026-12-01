@@ -90,7 +90,8 @@ public class EventHandler {
             
             //papunta winter
             else if (hit(2,3,1,"any")) {
-                if (gp.player.searchItemInInventory(objTicketWinter.objName) != 999) {
+                if (gp.player.searchItemInInventory(objTicketWinter.objName) != 999
+                        || (gp.restoration != null && gp.restoration.isFerryRepaired())) {
                     teleport(7,45,47,gp.outside);
                     switchMap4();
                 }else{
@@ -118,13 +119,14 @@ public class EventHandler {
             
             //forest map
             else if (hit(2,1,25,"any")){
-                if (gp.player.searchItemInInventory(objTicketForest.objName) != 999) {
+                if (gp.player.searchItemInInventory(objTicketForest.objName) != 999
+                        || (gp.restoration != null && gp.restoration.isFerryRepaired())) {
                     gp.music.fadeOutAndStop(100);
                     teleport(6,48,37,gp.outside);
                     switchMap3();
                 }else{
                     gp.gameState = gp.dialoguestate;
-                    gp.ui.currentdialogue = "You need a Forest Ticket to enter the Winter Dungeon!";
+                    gp.ui.currentdialogue = "You need a Forest Ticket to enter the Forest Dungeon!";
                     canTouchEvent = false;
                 }
             }
@@ -144,7 +146,8 @@ public class EventHandler {
             
             //cave
             else if(hit(2,24,3,"any") == true){
-                if (gp.player.searchItemInInventory(objTicketCave.objName) != 999) {
+                if (gp.player.searchItemInInventory(objTicketCave.objName) != 999
+                        || (gp.restoration != null && gp.restoration.isFerryRepaired())) {
                     teleport(8,14,47,gp.outside);
                     switchMap5();
                 } else {
@@ -167,7 +170,8 @@ public class EventHandler {
             
             //cliff
             else if(hit(2,48,1,"any") == true){
-                if (gp.player.searchItemInInventory(objTicketCliff.objName) != 999) {
+                if (gp.player.searchItemInInventory(objTicketCliff.objName) != 999
+                        || (gp.restoration != null && gp.restoration.isFerryRepaired())) {
                     teleport(9,5,48,gp.outside);
                     switchMap6();
                 } else {
@@ -193,7 +197,8 @@ public class EventHandler {
             
             //desert
             else if(hit(2,48,28,"any") == true){
-                if (gp.player.searchItemInInventory(objTicketDesert.objName) != 999) {
+                if (gp.player.searchItemInInventory(objTicketDesert.objName) != 999
+                        || (gp.restoration != null && gp.restoration.isFerryRepaired())) {
                     teleport(10,0,24,gp.outside);
                     switchMap7();
                 } else {
@@ -426,6 +431,9 @@ public class EventHandler {
         canTouchEvent = false;
     } 
     public void teleport(int map, int col, int row, int area){
+        if (gp.bombs != null) {
+            gp.bombs.clearSpace(false);
+        }
         gp.gameState = gp.transitionState;
         gp.nextArea = area;
         tempMap = map;

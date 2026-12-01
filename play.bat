@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+echo Starting Apache Derby database...
+powershell -NoProfile -ExecutionPolicy Bypass -File ".vscode\start-derby.ps1"
+echo Launching Brain Quest Adventures...
+start "" javaw -cp "bin;src;res;lib\*" my2dgame.My2dGame

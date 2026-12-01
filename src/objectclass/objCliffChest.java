@@ -14,8 +14,8 @@ public class objCliffChest extends Entity {
         this.gp = gp;
         type = type_obstacle;
         name = objName;
-        image = setup("objects/BRIDGEchest1", gp.PlayerTileSize, gp.PlayerTileSize);
-        image2 = setup("objects/BRIDGEchest2", gp.PlayerTileSize, gp.PlayerTileSize);
+        image = WorldPixelSprites.get("chest_cliff_closed", gp.PlayerTileSize, gp.PlayerTileSize);
+        image2 = WorldPixelSprites.get("chest_cliff_open", gp.PlayerTileSize, gp.PlayerTileSize);
         down1 = image;
         collision = true;
         lootItems = new ArrayList<>();

@@ -10,7 +10,7 @@ public class objShieldBlue extends Entity{
         super(gp);
         type = type_shield;
         name = objName;
-        down1 = setup("objects/shield_blue", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("shield_blue", gp.PlayerTileSize);
         defenseValue = 2;
         price = 10;
         description = "{" + name + "}\nA shiny blue shield.";

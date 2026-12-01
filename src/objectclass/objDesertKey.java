@@ -10,7 +10,7 @@ public class objDesertKey extends Entity{
         this.gp = gp;
         type = type_consumable;
         name = objName;      
-        down1 = setup("objects/DESERTkey" , gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("key_desert", gp.PlayerTileSize);
         description = "{" + name + "}\n An Desert Key for chest!";
         price = 10;
         stackable = true;

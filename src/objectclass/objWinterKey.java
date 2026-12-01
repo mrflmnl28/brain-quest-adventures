@@ -10,7 +10,7 @@ public class objWinterKey extends Entity{
         this.gp = gp;
         type = type_consumable;
         name = objName;      
-        down1 = setup("objects/WINTERkey" , gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("key_winter", gp.PlayerTileSize);
         description = "{" + name + "}\n An Winter Key for chest!";
         price = 10;
         stackable = true;

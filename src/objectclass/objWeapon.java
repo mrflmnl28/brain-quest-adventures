@@ -10,7 +10,7 @@ public class objWeapon extends Entity{
         super(gp);
         type = type_sword;
         name = objName;
-        down1 = setup("objects/sword_normal", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("sword_normal", gp.PlayerTileSize);
         attackValue = 10;
         attackArea.width = 36;
         attackArea.height = 36;

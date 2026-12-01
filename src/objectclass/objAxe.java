@@ -11,7 +11,7 @@ public class objAxe extends Entity {
         
         type = type_axe;
         name = objName;
-        down1 = setup("objects/axe", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("axe_starter", gp.PlayerTileSize);
         attackValue = 2;
         attackArea.width = 36;
         attackArea.height = 36;

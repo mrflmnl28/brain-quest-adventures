@@ -16,7 +16,7 @@ public class objPurplePotion extends Entity {
         value = 2;
         price = 50;
         stackable = true;
-        down1 = setup("objects/potion_purple", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("potion_purple", gp.PlayerTileSize);
         description = "{Purple Potion}\nDoubles EXP gained from \nmonsters.\nLasts for 30 seconds.";
     }
     

@@ -10,7 +10,7 @@ public class objdoor extends Entity{
         this.gp = gp;
         type = type_obstacle;
         name = objName;
-        down1 = setup("objects/door" , gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = WorldPixelSprites.get("door_wood", gp.PlayerTileSize, gp.PlayerTileSize);
         collision = true;
         
         solidArea.x = 0;

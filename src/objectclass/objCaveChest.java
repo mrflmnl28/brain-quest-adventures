@@ -14,8 +14,8 @@ public class objCaveChest extends Entity {
         this.gp = gp;
         type = type_obstacle;
         name = objName;
-        image = setup("objects/CAVEchest1", gp.PlayerTileSize, gp.PlayerTileSize);
-        image2 = setup("objects/CAVEchest2", gp.PlayerTileSize, gp.PlayerTileSize);
+        image = WorldPixelSprites.get("chest_cave_closed", gp.PlayerTileSize, gp.PlayerTileSize);
+        image2 = WorldPixelSprites.get("chest_cave_open", gp.PlayerTileSize, gp.PlayerTileSize);
         down1 = image;
         collision = true;
         lootItems = new ArrayList<>();

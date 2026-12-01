@@ -16,7 +16,7 @@ public class objRedPotion extends Entity {
         value = 5;
         price = 10;
         stackable = true;
-        down1 = setup("objects/portion_red", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("potion_red", gp.PlayerTileSize);
         description = "{Red Potion}\nHeals your life by " + value + ".";
     }
     public boolean use(Entity entity){

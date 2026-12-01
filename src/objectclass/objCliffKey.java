@@ -10,7 +10,7 @@ public class objCliffKey extends Entity{
         this.gp = gp;
         type = type_consumable;
         name = objName;      
-        down1 = setup("objects/BRIDGEkey" , gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("key_cliff", gp.PlayerTileSize);
         description = "{" + name + "}\n An Cliff Key for chest!";
         price = 10;
         stackable = true;

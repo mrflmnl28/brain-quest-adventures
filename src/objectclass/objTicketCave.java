@@ -10,7 +10,7 @@ public class objTicketCave extends Entity {
         super(gp);
         name = objName;
         type = type_pickupOnly;
-        down1 = setup("objects/CAVETicket", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("ticket_cave", gp.PlayerTileSize);
         description = "[" + name + "]\nEntrance pass for the Cave dungeon.";
         stackable = false;
     }

@@ -10,7 +10,7 @@ public class objTicketCliff extends Entity {
         super(gp);
         name = objName;
         type = type_pickupOnly;
-        down1 = setup("objects/BRIGETicket", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("ticket_cliff", gp.PlayerTileSize);
         description = "[" + name + "]\nEntrance pass for the Cliff dungeon.";
         stackable = false;
     }

@@ -40,12 +40,8 @@ if (-not (Test-DerbyPort)) {
         (Join-Path $lib 'derbytools-10.16.1.1.jar')
     ) -join ';'
     New-Item -ItemType Directory -Force $data | Out-Null
-    Start-Process -FilePath $java -WindowStyle Hidden -ArgumentList @(
-        "-Dderby.system.home=$data",
-        '-cp', $cp,
-        'org.apache.derby.drda.NetworkServerControl',
-        'start', '-h', 'localhost', '-p', '1527'
-    )
+    $argString = ('"-Dderby.system.home={0}" -cp "{1}" org.apache.derby.drda.NetworkServerControl start -h localhost -p 1527' -f $data, $cp)
+    Start-Process -FilePath $java -WindowStyle Hidden -ArgumentList $argString -RedirectStandardOutput (Join-Path $data 'derby-stdout.log') -RedirectStandardError (Join-Path $data 'derby-stderr.log')
     for ($i = 0; $i -lt 60; $i++) {
         Start-Sleep -Milliseconds 500
         if (Test-DerbyPort) { break }

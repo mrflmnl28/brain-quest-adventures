@@ -10,7 +10,7 @@ public class objIronDoor extends Entity{
         this.gp = gp;
         type = type_obstacle;
         name = objName;
-        image = setup("objects/door_iron" , gp.PlayerTileSize, gp.PlayerTileSize); 
+        image = WorldPixelSprites.get("door_iron", gp.PlayerTileSize, gp.PlayerTileSize); 
         down1 = image;
         collision = true;
         

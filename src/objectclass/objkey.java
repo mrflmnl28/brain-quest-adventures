@@ -10,7 +10,7 @@ public class objkey extends Entity{
         this.gp = gp;
         type = type_consumable;
         name = objName;      
-        down1 = setup("objects/key" , gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("key_gold", gp.PlayerTileSize);
         description = "{" + name + "}\n An old Key";
         price = 10;
         stackable = true;

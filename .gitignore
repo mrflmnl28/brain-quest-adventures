@@ -13,6 +13,7 @@ config.txt
 
 # Runtime data (local Derby DB, crash logs)
 derby-data/
+derby.log
 logs/
 
 # Generated tool artifacts
@@ -23,3 +24,6 @@ tools/__pycache__/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local agent tooling
+.agents/

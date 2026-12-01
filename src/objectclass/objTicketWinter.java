@@ -10,7 +10,7 @@ public class objTicketWinter extends Entity {
         super(gp);
         name = objName;
         type = type_pickupOnly;
-        down1 = setup("objects/TicketWinter", gp.PlayerTileSize, gp.PlayerTileSize);
+        down1 = PixelArtIcons.get("ticket_winter", gp.PlayerTileSize);
         description = "[" + name + "]\nEntrance pass for the Winter dungeon.";
         stackable = false;
     }

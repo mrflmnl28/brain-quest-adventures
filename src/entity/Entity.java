@@ -31,8 +31,18 @@ public class Entity{
     
     public String direction = "down";
     public int spriteCounter = 0;
-    int dyingCounter = 0;
+    public int dyingCounter = 0;
     public int spriteNum = 1;
+    public int knockbackTicks = 0;
+    public int knockbackSpeed = 0;
+    public String knockbackDirection = "down";
+    public int stunTicks = 0;
+    public int markTicks = 0;
+    public int slowTicks = 0;
+    public int freezeTicks = 0;
+    public int resonanceTicks = 0;
+    public int bleedTicks = 0;
+    public int poisonTicks = 0;
     /** Fixed simulation step; animations take seconds, not frames. */
     public static final double STEP_SECONDS = 1.0 / 60.0;
     public Animation walkAnimation = new Animation(new int[]{1, 2, 3, 4}, 10, true);
@@ -77,11 +87,42 @@ public class Entity{
     public int price;
     public boolean stackable = false;
     public int amount = 1;
+    public int toolTier = 0;
+    public int staminaRestore = 0;
+    public int quality = 0;
+    public String cropId = "";
+    public int fertilizerKind = 0;
+    public String placeableKind = "";
+
+    public static String qualitySuffixFor(int q) {
+        if (q == 2) return " [Gold]";
+        if (q == 1) return " [Silver]";
+        return "";
+    }
+
+    public double qualityMultiplier() {
+        if (quality == 2) return 1.5;
+        if (quality == 1) return 1.25;
+        return 1.0;
+    }
+
+    public int sellPrice() {
+        return (int) Math.round(price * qualityMultiplier());
+    }
     
     public int lightRadius;
     public Entity currentWeapon;
     public Entity currentShield;
     public Entity currentLight;
+    public Entity currentArmor;
+    public Entity currentHeadgear;
+    public Entity currentRing1;
+    public Entity currentRing2;
+
+    // 4-layer hero equipment metadata
+    public String heroClassId = "";
+    public String visualLayerId = "";
+    public int gearTier = 1;
     
     public int type; // 0 = player 1 = npc 2 = monster
     public final int type_player = 0;
@@ -107,6 +148,32 @@ public class Entity{
     public final int type_boss = 17;
     public final int type_Reptile = 19;
     public final int type_ReptileWarrior = 20;
+    public final int type_hoe = 21;
+    public final int type_pickaxe = 22;
+    public final int type_wateringCan = 23;
+    public final int type_fishingRod = 24;
+    public final int type_resource = 25;
+    public final int type_worldNode = 26;
+    public final int type_seed = 27;
+    public final int type_fertilizer = 28;
+    public final int type_placeable = 29;
+    public final int type_armor = 30;
+    public final int type_headgear = 31;
+    public final int type_ring = 32;
+    public final int type_bomb = 33;
+    public final int type_milkPail = 34;
+    public final int type_bait = 35;
+    public final int type_tackle = 36;
+
+    public boolean isEquippableToolOrWeapon() {
+        return type == type_sword
+                || type == type_axe
+                || type == type_hoe
+                || type == type_pickaxe
+                || type == type_wateringCan
+                || type == type_fishingRod
+                || type == type_milkPail;
+    }
     
     public int actionlockcount = 0;
     int hpBarCounter = 0;
@@ -131,7 +198,7 @@ public class Entity{
     //MODIFIED 5-12-2025(WARREN)
     public boolean drawing = true;
    
-    Gamepanel gp;
+    protected Gamepanel gp;
     public Entity(Gamepanel gp){
         this.gp = gp;
     }
@@ -158,6 +225,70 @@ public class Entity{
     }
     public void damageReaction(){
         
+    }
+    public boolean isHostileMonster() {
+        return type == type_monster
+                || type == type_Orc
+                || type == type_orcWarrior
+                || type == type_winterAssasin
+                || type == type_winterWarrior
+                || type == type_Skeleton
+                || type == type_SkeletonWarrior
+                || type == type_Zombie
+                || type == type_ZombieWarrior
+                || type == type_Reptile
+                || type == type_ReptileWarrior
+                || type == type_boss;
+    }
+    public boolean isVulnerableToCounter() {
+        return false;
+    }
+    public void onCombatHit(int damage, boolean counter, String hitDirection) {
+        hpBarOn = true;
+        hpBarCounter = 0;
+        if (type != type_boss && hitDirection != null) {
+            applyKnockback(hitDirection, counter ? 5 : 3, counter ? 8 : 5);
+        }
+        damageReaction();
+    }
+    public void applyKnockback(String dir, int speedPx, int ticks) {
+        if (dir == null || speedPx <= 0 || ticks <= 0) {
+            return;
+        }
+        knockbackDirection = dir;
+        knockbackSpeed = speedPx;
+        knockbackTicks = ticks;
+    }
+    public void stepKnockback() {
+        if (knockbackTicks <= 0) {
+            return;
+        }
+        String savedDir = direction;
+        int savedSpeed = speed;
+        direction = knockbackDirection;
+        speed = knockbackSpeed;
+        collision = false;
+        gp.checker.checkTile(this);
+        gp.checker.checKoBJECT(this, false);
+        if (!collision) {
+            switch (direction) {
+                case "up": worldy -= speed; break;
+                case "down": worldy += speed; break;
+                case "left": worldx -= speed; break;
+                case "right": worldx += speed; break;
+                default: break;
+            }
+        }
+        direction = savedDir;
+        speed = savedSpeed;
+        knockbackTicks--;
+    }
+    public void updateDying() {
+        dyingCounter++;
+        motionState = MotionState.DEATH;
+        if (dyingCounter >= 40) {
+            alive = false;
+        }
     }
     public boolean use(Entity entity) {
         return false;
@@ -334,6 +465,38 @@ public class Entity{
     }
     
     public void update(){
+        if (stunTicks > 0) {
+            stunTicks--;
+            shakeOffsetX = (stunTicks % 4 < 2) ? -1 : 1;
+            motionState = MotionState.HURT;
+            if (knockbackTicks > 0) {
+                stepKnockback();
+            }
+            if (invincible) {
+                invinciblecount++;
+                if (invinciblecount > 40) {
+                    invincible = false;
+                    invinciblecount = 0;
+                }
+            }
+            if (stunTicks == 0) {
+                shakeOffsetX = 0;
+            }
+            return;
+        }
+        if (knockbackTicks > 0) {
+            stepKnockback();
+            motionState = MotionState.HURT;
+            if (invincible) {
+                invinciblecount++;
+                if (invinciblecount > 40) {
+                    invincible = false;
+                    invinciblecount = 0;
+                }
+            }
+            return;
+        }
+
         setAction();      
         collision = false;
         gp.checker.checkTile(this);
@@ -342,22 +505,8 @@ public class Entity{
         gp.checker.checkEntity(this, gp.npc);
         gp.checker.checkEntity(this, gp.monster);
        
-        /*if(this.type == 2 && contactPlayer == true){
-            if(gp.player.invincible == false){
-                gp.playSE(4);
-                int damage = attack - gp.player.defense;
-              
-                if(damage <0){
-                    damage = 0;
-                }
-                gp.player.life -= damage;
-                gp.player.invincible = true;
-            }
-        }*/
-        if(this.type == type_monster && contactPlayer){
-            gp.playMusic(16);
-            gp.gameState = gp.qnaState; 
-            gp.ui.openQnA(this); 
+        if (isHostileMonster() && contactPlayer && !dying && alive) {
+            gp.player.receiveCombatDamage(this, Math.max(1, this.attack), this.direction);
         }
 
         double previousX = worldx;
@@ -460,20 +609,11 @@ public class Entity{
             drawShadow(g2, (int) screenX, (int) screenY, renderWidth, renderHeight);
         }
 
-        if ((type == type_Orc && hpBarOn) ||
-            (type == type_orcWarrior && hpBarOn) ||
-            (type == type_winterWarrior && hpBarOn) ||
-            (type == type_winterAssasin && hpBarOn) ||
-            (type == type_Skeleton && hpBarOn) ||
-            (type == type_SkeletonWarrior && hpBarOn) ||
-            (type == type_Zombie && hpBarOn) ||
-            (type == type_ZombieWarrior && hpBarOn) ||
-            (type == type_Reptile && hpBarOn) ||
-            (type == type_ReptileWarrior && hpBarOn)) {
+        if (isHostileMonster() && hpBarOn && maxLife > 0) {
 
             int barWidth = Math.max(gp.PlayerTileSize, renderWidth);
             double oneScale = (double) barWidth / maxLife;
-            double hpBarValue = oneScale * life;
+            double hpBarValue = Math.max(0, oneScale * life);
 
             g2.setColor(new Color(35, 35, 35));
             g2.fillRect((int) screenX - 1, (int) screenY - 16, barWidth + 2, 12);
@@ -536,7 +676,7 @@ public class Entity{
         }
     }
 
-    private void drawShadow(Graphics2D g2, int x, int y, int w, int h) {
+    protected void drawShadow(Graphics2D g2, int x, int y, int w, int h) {
         int shadowW = Math.max(12, (int) (w * 0.62));
         int shadowH = Math.max(6, (int) (h * 0.16));
         int shadowX = x + (w - shadowW) / 2;
@@ -549,7 +689,7 @@ public class Entity{
         g2.setComposite(old);
     }
 
-    private void drawAttackEffect(Graphics2D g2, int x, int y, int w, int h) {
+    protected void drawAttackEffect(Graphics2D g2, int x, int y, int w, int h) {
         int tick = spriteCounter;
         float progress = Math.min(1f, tick / 25f);
         float alpha = Math.max(0f, 0.9f - progress);
@@ -588,7 +728,6 @@ public class Entity{
     
      //MODIFIED 5-12-2025(WARREN)
     public void dyingAnimation(Graphics2D g2) {
-        dyingCounter++;
         int i = 5;
 
         if (dyingCounter <= i) {

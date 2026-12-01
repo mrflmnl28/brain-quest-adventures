@@ -17,7 +17,32 @@ import javax.sound.sampled.FloatControl;
  * sound-effect instances cache every effect so different effects can overlap.
  */
 public class Sounds {
-    private static final int SLOT_COUNT = 30;
+    private static final int SLOT_COUNT = 34;
+
+    // Named short sound-effect slots (never overlap with long BGM tracks 0..7, 16..19)
+    public static final int SFX_SELECT = 8;
+    public static final int SFX_SPEECH = 10;
+    public static final int SFX_IMPACT = 11;
+    public static final int SFX_DAMAGE = 12;
+    public static final int SFX_COIN = 13;
+    public static final int SFX_FANFARE = 14;
+    public static final int SFX_HIT_SWING = 20;
+    public static final int SFX_ACTION_POP = 21;
+    public static final int SFX_LEVEL_UP = 22;
+    public static final int SFX_BOMB_FUSE = 23;
+    public static final int SFX_BOMB_EXPLODE = 24;
+    public static final int SFX_RING_CHIME = 25;
+    public static final int SFX_ANIMAL_CHICK = 26;
+    public static final int SFX_ANIMAL_COW = 27;
+    public static final int SFX_PET_HAPPY = 28;
+    public static final int SFX_STARDROP = 29;
+    public static final int SFX_CROW_CAW = 30;
+    public static final int SFX_CRAB_POT = 31;
+
+    /** Returns true if slot holds a full-length background music track (must never play on the SE channel). */
+    public static boolean isMusicSlot(int slot) {
+        return (slot >= 0 && slot <= 7) || (slot >= 16 && slot <= 19);
+    }
 
     Clip clip;
     URL soundURL[] = new URL[SLOT_COUNT];
@@ -69,6 +94,20 @@ public class Sounds {
         soundURL[17] = getClass().getResource("/Sound/Boss Winter.wav"); //winter
         soundURL[18] = getClass().getResource("/Sound/Forest Boss.wav"); //forest
         soundURL[19] = getClass().getResource("/Sound/Cave Boss.wav"); //cave
+
+        // Short combat / tool / gathering / bomb / ring sound effects
+        soundURL[SFX_HIT_SWING] = getClass().getResource("/Sound/hitmonster.wav");
+        soundURL[SFX_ACTION_POP] = getClass().getResource("/Sound/140.wav");
+        soundURL[SFX_LEVEL_UP] = getClass().getResource("/Sound/11 - Level Up!.wav");
+        soundURL[SFX_BOMB_FUSE] = getClass().getResource("/Sound/bomb_fuse.wav");
+        soundURL[SFX_BOMB_EXPLODE] = getClass().getResource("/Sound/bomb_explode.wav");
+        soundURL[SFX_RING_CHIME] = getClass().getResource("/Sound/ring_equip.wav");
+        soundURL[SFX_ANIMAL_CHICK] = getClass().getResource("/Sound/animal_chick.wav");
+        soundURL[SFX_ANIMAL_COW] = getClass().getResource("/Sound/animal_cow.wav");
+        soundURL[SFX_PET_HAPPY] = getClass().getResource("/Sound/pet_happy.wav");
+        soundURL[SFX_STARDROP] = getClass().getResource("/Sound/stardrop_fanfare.wav");
+        soundURL[SFX_CROW_CAW] = getClass().getResource("/Sound/crow_caw.wav");
+        soundURL[SFX_CRAB_POT] = getClass().getResource("/Sound/crab_pot.wav");
     }
 
     public synchronized void setFile(int i) {
@@ -136,6 +175,10 @@ public class Sounds {
             return;
         }
         try {
+            if (clip.isRunning()) {
+                clip.stop();
+            }
+            clip.setFramePosition(0);
             clip.loop(Clip.LOOP_CONTINUOUSLY);
         } catch (Exception e) {
             System.err.println("[Sounds] loop failed: " + e);
@@ -150,6 +193,14 @@ public class Sounds {
                 clip.setFramePosition(0);
             } catch (Exception ignored) {
                 // A closed clip simply has nothing to stop.
+            }
+        }
+        if (!cacheAll) {
+            for (int slot = 0; slot < cache.length; slot++) {
+                if (cache[slot] != null && cache[slot] != clip) {
+                    closeQuietly(cache[slot]);
+                    cache[slot] = null;
+                }
             }
         }
         isPaused = false;

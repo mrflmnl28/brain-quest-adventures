@@ -36,6 +36,9 @@ public class CollisionCheck {
     }
 
     private boolean solidAt(int col, int row) {
+        if (col < 0 || col >= gp.maxWorldCol || row < 0 || row >= gp.maxWorldRow) {
+            return true;
+        }
         return isSolid(tileIdAt(col, row));
     }
 
@@ -98,6 +101,24 @@ public class CollisionCheck {
                     entity.collision = true;
                 }
                 break;
+        }
+
+        if (!entity.collision && (gp.worldNodes != null || gp.placeables != null)) {
+            int nx = entityleftworldX;
+            int ny = entitytopworldY;
+            switch (entity.direction) {
+                case "up": ny -= entity.speed; break;
+                case "down": ny += entity.speed; break;
+                case "left": nx -= entity.speed; break;
+                case "right": nx += entity.speed; break;
+                default: break;
+            }
+            java.awt.Rectangle nextBounds = new java.awt.Rectangle(nx, ny, entity.solidArea.width, entity.solidArea.height);
+            if ((gp.worldNodes != null && gp.worldNodes.checkSolidCollision(entity, nextBounds))
+                    || (gp.placeables != null && gp.placeables.checkSolidCollision(entity, nextBounds))
+                    || (gp.farmManager != null && gp.farmManager.checkGiantCropCollision(nextBounds))) {
+                entity.collision = true;
+            }
         }
     }
       
@@ -192,52 +213,40 @@ public class CollisionCheck {
     public boolean checkPlayer(Entity entity){
         boolean contactPlayer = false;
 
-        // Only proceed with collision check if player is not in cooldown
-        if (!gp.player.collisionCooldown) {
-            // get entity solid area position    
-            entity.solidArea.x = (int)entity.worldx + entity.solidArea.x;
-            entity.solidArea.y = (int)entity.worldy + entity.solidArea.y;
-
-            // to get the object solid area position
-            gp.player.solidArea.x = (int)gp.player.worldx + gp.player.solidArea.x;
-            gp.player.solidArea.y = (int)gp.player.worldy + gp.player.solidArea.y;
-
-            switch(entity.direction){
-                case "up":
-                    entity.solidArea.y -= entity.speed;        
-                    break;
-                case "down":
-                    entity.solidArea.y += entity.speed;
-                    break;
-                case "left":
-                    entity.solidArea.x -= entity.speed;
-                    break;
-                case "right":
-                    entity.solidArea.x += entity.speed;
-                    break;
-            }
-
-            if(entity.solidArea.intersects(gp.player.solidArea)){   
-                entity.collision = true;
-                contactPlayer = true;
-
-                // Check if entity is a monster (by checking if it exists in the monster array)
-                boolean isMonster = false;
-                for (int i = 0; i < gp.monster[1].length; i++) {
-                    if (gp.monster[gp.currentMap][i] == entity) {
-                        isMonster = true;
-                        gp.gameState = gp.qnaState;
-                        gp.ui.openQnA(gp.monster[gp.currentMap][i]);
-                        System.out.println("Current Monster: " + entity);
-                        gp.player.collisionCooldown = true;
-                        gp.player.collisionCooldownCounter = 0;
-                        break;
-                    }
-                }
-            }
+        // Dodge i-frames allow rolling cleanly past hostile monsters without colliding.
+        if (gp.player.isDodgeInvincible() && entity.isHostileMonster()) {
+            return false;
         }
 
-        // Reset positions regardless of cooldown state
+        // get entity solid area position
+        entity.solidArea.x = (int)entity.worldx + entity.solidArea.x;
+        entity.solidArea.y = (int)entity.worldy + entity.solidArea.y;
+
+        // get player solid area position
+        gp.player.solidArea.x = (int)gp.player.worldx + gp.player.solidArea.x;
+        gp.player.solidArea.y = (int)gp.player.worldy + gp.player.solidArea.y;
+
+        switch(entity.direction){
+            case "up":
+                entity.solidArea.y -= entity.speed;
+                break;
+            case "down":
+                entity.solidArea.y += entity.speed;
+                break;
+            case "left":
+                entity.solidArea.x -= entity.speed;
+                break;
+            case "right":
+                entity.solidArea.x += entity.speed;
+                break;
+        }
+
+        if(entity.solidArea.intersects(gp.player.solidArea)){
+            entity.collision = true;
+            contactPlayer = true;
+        }
+
+        // Reset positions
         entity.solidArea.x = entity.solidAreax;
         entity.solidArea.y = entity.solidAreay;
         gp.player.solidArea.x = gp.player.solidAreax;
